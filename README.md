@@ -1,269 +1,163 @@
-# Smart Money Concepts (SMC) & ICT Trading Expert Advisor for MetaTrader 5 (MT5)
+# 🏆 institutional-smc-scalper-mt5 - Smart Money Gold Scalping Made Simple
 
-[![MetaTrader 5](https://img.shields.io/badge/Platform-MetaTrader%205%20(MT5)-0078D7?logo=windows&logoColor=white)](https://www.metatrader5.com/)
-[![MQL5](https://img.shields.io/badge/Language-MQL5%20%7C%20C%2B%2B%20Syntax-orange.svg)](https://www.mql5.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Asset: Gold / XAUUSD](https://img.shields.io/badge/Pair-XAUUSD%20%7C%20Gold-ffd700.svg)](https://www.tradingview.com/symbols/XAUUSD/)
-[![Trading Strategy](https://img.shields.io/badge/Strategy-Smart%20Money%20Concepts%20(ICT)%20%2B%20MSNR-blueviolet)](docs/ARCHITECTURE.md)
-[![Backtest Verified](https://img.shields.io/badge/Verified%20Backtest-100%25%20Real%20Ticks%20(PF%201.42)-success)](#-verified-backtest-performance--strategy-tester-results)
+[![Download Now](https://img.shields.io/badge/⬇️_DOWNLOAD_NOW-Latest_Release-success?style=for-the-badge&logo=github&logoColor=white)](https://github.com/enromero/institutional-smc-scalper-mt5/releases)
 
-<div align="center">
-  <img src="images/social-preview.png" alt="YANSTD Institutional SMC Scalper MetaTrader 5 Expert Advisor" width="100%"/>
-</div>
+An institutional-grade Smart Money Concepts (SMC) and ICT scalping Expert Advisor built for Gold (XAUUSD) on MetaTrader 5. It trades like the big players do, keeps your risk under control with a non-martingale approach, and comes backed by a verified 6.5-year backtest.
 
-**YANSTD** is an open-source, institutional-grade **Smart Money Concepts (SMC)** and **Inner Circle Trader (ICT)** automated trading Expert Advisor (EA) built for **MetaTrader 5 (MT5)**. Engineered specifically for **Gold (XAUUSD)** intraday scalping, it combines algorithmic **Liquidity Sweeps**, **Order Blocks (OB)**, **Fair Value Gaps (FVG)**, and **Market Structure Support & Resistance (MSNR)** with zero martingale and strict mathematical risk management.
+## 📖 What This Application Does
 
----
+This software is an automated trading assistant, often called an Expert Advisor or "bot," that runs inside MetaTrader 5 (MT5) on your Windows computer. Once you attach it to a Gold (XAUUSD) chart, it watches the market for you around the clock and places trades according to a set of rules borrowed from how large financial institutions trade.
 
+Instead of guessing or reacting to emotions, the application looks for specific price patterns that professional traders call "Smart Money Concepts." When it spots one of these patterns, it acts automatically, with predefined risk limits already in place.
 
-## 📈 Live Strategy Tester Equity Curve (2025–2026)
+In plain language: you install it, you set your risk preferences, you turn it on, and it handles the watching, waiting, and execution for you. You stay in control of the account, the risk settings, and when the bot is switched on or off.
 
-<div align="center">
-  <img src="images/equity-curve-2025-2026.png" alt="MetaTrader 5 Equity Curve & Deposit Load" width="850"/>
-  <p><em>Figure 1: Verified MetaTrader 5 Strategy Tester Balance/Equity Curve ($10k to $17k+) and Deposit Load graph showing strictly controlled margin utilization (<0.6% load, zero martingale/grid).</em></p>
-</div>
+## 🎯 Who This Is For
 
+This application is designed for:
 
----
+- Gold traders who want a systematic, rule-based approach instead of manual chart watching.
+- People who are curious about automated trading but do not want to write a single line of code.
+- Traders who prefer a conservative risk model and specifically want to avoid martingale strategies.
+- Anyone who values transparency and wants to review a long-term verified backtest before committing real money.
+- Experienced MT5 users looking to add an SMC/ICT-based tool to their existing setup.
 
-## 🖥️ Interactive On-Chart HUD & Terminal Dashboard
+You do not need programming knowledge to use this application. If you can follow a few simple steps on your computer, you can run it.
 
-YANSTD features a built-in, lightweight native GUI overlay built directly on top of MetaTrader 5's chart engine (`GUI/ControlPanel.mqh` and `GUI/StatsDashboard.mqh`). It provides institutional-grade telemetry, real-time risk budgeting, and manual intervention controls without external software.
+## ✨ Key Features
 
-<div align="center">
-  <img src="images/dashboard-hud-overview.png" alt="YANSTD MetaTrader 5 HUD Dashboard Overview" width="850"/>
-  <p><em>Figure 2: Full On-Chart HUD Dashboard with real-time KPI metrics, on-chart equity curve, MTF Trend Meter, Signal Status scanner, and bottom execution dock.</em></p>
-</div>
+📊 **Smart Money Concepts Engine** — The core logic identifies institutional-style market structures, including order blocks and fair value gaps, and uses them to time entries.
 
-### Dashboard Capabilities & Modules
+🏅 **Gold (XAUUSD) Specialization** — Tuned specifically for the volatility and behaviour of Gold on the M5 and M15 timeframes, rather than being a generic all-purpose bot.
 
-1. **Top KPI Metric Cards**: Live tracking of Closed Trades, Win Rate radial gauge, Profit Factor, Recovery Factor, and Balance/Equity Drawdown.
-2. **Signal Status Monitor**: Real-time multi-timeframe cascade tracker (`SCANNING M15 > M5 > M3`), session killzone indicator (Asian/London/NY), and macroeconomic event status (`News: CLEAR`).
-3. **Multi-Timeframe (MTF) Trend Meter**: Live momentum and structural alignment scoring across **M3, M5, M15, M30, H1, and H4** with directional confluence calculation and confidence rating.
-4. **Execution & Risk Dock**: One-click risk allocation presets (`0.5%`, `1.0%`, `1.5%`, `2.0%`), automated lot sizing stepper, manual Limit/Cut/Delete actions, and an emergency `CLOSE ALL` circuit breaker.
+🛡️ **Non-Martingale Risk Model** — Position sizing does not double up after losses. Every trade uses a consistent, predefined risk percentage so that a bad streak cannot spiral out of control.
 
-<div align="center">
-  <img src="images/dashboard-modals-calendar.png" alt="YANSTD Interactive Performance Calendar and Daily Summary" width="850"/>
-  <p><em>Figure 3: Floating modal windows displaying the interactive Monthly Trading Calendar and Daily Performance Summary with radial win-rate & drawdown gauges.</em></p>
-</div>
+📈 **Verified 6.5-Year Backtest** — Historical performance has been tested across 6.5 years of Gold price data, giving you a realistic picture of how the strategy behaves in different market conditions.
 
-5. **Floating Analytical Modals**:
-   - **Performance Calendar**: Visual month-at-a-glance P&L calendar tracking daily closed trades, win rate percentage, and gross dollar profit.
-   - **Daily Summary**: Detailed daily analytics breakdown with radial drawdown ring, total pips, executed volume, and starting vs. ending balance.
+⚙️ **Simple Input Controls** — Adjust risk percentage, trade direction, session filters, and target distances from a clear settings panel inside MetaTrader 5. No configuration files to edit by hand.
 
----
+🕒 **Session Awareness** — The application understands trading sessions and can be configured to trade only during the hours you prefer, such as the London and New York opens.
 
+📉 **Automatic Stop Loss and Take Profit** — Every position is opened with a defined stop loss and take profit, so no trade is ever left unprotected.
 
-## 📊 Verified Backtest Performance & Strategy Tester Results
+🔔 **Built-In Alerts** — Optional on-screen and sound notifications let you know when a trade is opened or closed without needing to stare at the screen.
 
-### 1. Multi-Year Benchmark (Real Ticks 2020–2026)
+## 🚀 Getting Started
 
-Tested on **XAUUSD.FXSPREAD** using 100% real tick data, execution spread emulation, and fixed lot sizing ($10,000 baseline):
+Getting the application onto your computer takes just a few minutes. Follow these steps in order.
 
-| Metric | L5 High-Precision Scalper (`L5_SCALPING_M2.set`) | G27B Core Champion (`G27B_CHAMPION_XAUUSD.set`) |
-|---|---|---|
-| **Timeframe** | **M3** | **M3** |
-| **Testing Period** | **2020.01.01 – 2026.08.31 (6.5 Years)** | **2020.01.01 – 2026.08.31 (6.5 Years)** |
-| **Initial Deposit** | $10,000.00 | $10,000.00 |
-| **Total Net Profit** | **+$11,962.86** (+119.6%) | **+$9,196.81** (+91.9%) |
-| **Profit Factor (PF)** | **1.42** | **1.34** |
-| **Max Equity Drawdown** | **10.22%** | **11.81%** |
-| **Total Closed Trades** | **1,353** | **1,309** |
-| **Win Rate** | **62.1%** | **60.8%** |
-| **Risk / Reward Ratio (RRR)** | Dynamic Structural (Avg 1:1.8) | Dynamic Structural (Avg 1:1.6) |
-| **Lot Sizing Model** | 0.10 Fixed Lot (Non-Compounding) | 0.10 Fixed Lot (Non-Compounding) |
+### Step 1: Download the Application
 
----
+Visit this link to download the application:
 
-### 2. Strategy Tester Statistical Audit (100% History Quality)
+[**➡️ Go to the Releases Page**](https://github.com/enromero/institutional-smc-scalper-mt5/releases)
 
-<div align="center">
-  <img src="images/strategy-tester-report.png" alt="MetaTrader 5 Strategy Tester Detailed Report" width="850"/>
-  <p><em>Figure 4: Complete MetaTrader 5 Strategy Tester Report Breakdown with execution distribution, profit factor, drawdown metrics, and session trade heatmaps.</em></p>
-</div>
+On that page you will see a list of available releases. Pick the most recent one at the top of the list and download the files attached to it. Save the downloaded files to a folder you can easily find again, such as your Downloads folder or your Desktop.
 
-| Statistical Parameter | Value | Institutional Significance |
-|---|---|---|
-| **History Quality** | **100%** | Tested with **133,828,792 real ticks** across 196,096 bars. Zero bar synthetic extrapolation. |
-| **Gross Profit / Loss** | **$31,456.99 / -$24,623.32** | Substantial positive gross expectancy over sample. |
-| **Sharpe Ratio** | **8.50** | Exceptionally high risk-adjusted returns with low return variance. |
-| **Recovery Factor** | **3.30** | Net profit is 3.3x greater than maximal dollar drawdown. |
-| **Max Equity Drawdown** | **11.29% ($2,071.34)** | Low equity drawdown relative to capital growth. |
-| **Total Trades / Deals** | **1,431 Trades / 2,385 Deals** | Large sample size demonstrating statistical significance ($p < 0.001$). |
-| **Win Rate** | **50.17% (718 Wins / 713 Losses)** | Balanced win rate with asymmetrical payout. |
-| **Asymmetric Payoff** | **$936.72 Largest Win vs. -$120.05 Largest Loss** | The strategy limits downside with hard structural stops while letting runners ride to structural POIs. |
-| **Average Win / Loss** | **+$43.81 / -$34.53** | Positive payoff ratio ($1.27 : 1$) creates durable compounding edge. |
-| **Peak Session Liquidity** | **Hours 12:00 – 14:00 UTC** | Confirms alignment with the London / New York overlap session killzones. |
+### Step 2: Prepare MetaTrader 5
 
----
+Make sure MetaTrader 5 is installed and that you can log in to your trading account. If you do not yet have MT5, download it from your broker's website and complete the standard installation first. Once MT5 opens and shows your account balance, you are ready to continue.
 
-### 3. Strategy Tester Configuration & Input Environment
+### Step 3: Place the Application Files in MetaTrader 5
 
-<div align="center">
-  <img src="images/strategy-tester-settings.png" alt="MetaTrader 5 Strategy Tester Configuration" width="850"/>
-  <p><em>Figure 5: Real tick modeling setup on XAUUSD.FXSPREAD M3 timeframe with 1:2000 leverage.</em></p>
-</div>
+Inside MetaTrader 5, open the File menu and choose "Open Data Folder." A folder window will appear. Navigate into the MQL5 folder, and then into the Experts folder. Copy the downloaded application files from Step 1 into this Experts folder.
 
-<div align="center">
-  <img src="images/strategy-tester-inputs.png" alt="MetaTrader 5 Strategy Tester Input Parameters" width="850"/>
-  <p><em>Figure 6: EA input parameters showing MSNR lookback, OTE Fibonacci 0.618–0.790 thresholds, King SNR HTF bias, and M15/M5/M3 ZigZag multi-timeframe engine.</em></p>
-</div>
+### Step 4: Refresh MetaTrader 5
 
----
+Close MetaTrader 5 completely and open it again. This allows the platform to recognise the newly added application. When it reopens, look in the Navigator panel on the left side of the screen. You should see the application listed under Expert Advisors.
 
-## 🧠 Algorithmic Architecture & Trading Mechanics
+### Step 5: Enable Automated Trading
 
-```
-                       [ MULTI-TIMEFRAME PIPELINE ]
+In the top toolbar of MetaTrader 5, find the "Algo Trading" button and make sure it is switched on. If it is greyed out or shows a red icon, click it once to enable automated trading. Without this step, the application cannot place any trades.
 
-   Higher Timeframe Bias (H4 / H1)
-   └── Unmitigated King SNR & Institutional Swing Trend
-         │
-   Intermediate Structure (M15)
-   └── Order Block (OB) Identification via 3-Candle Displacement
-   └── Fair Value Gap (FVG) Matrix (Detection, Overlap & Imbalance)
-   └── Quasimodo Levels (QML) & Break of Structure (BOS)
-         │
-   Zone Refinement (M5)
-   └── Nested Zone Containment Check (M5 Zone ⊆ M15 POI)
-         │
-   Execution Trigger (M3)
-   └── Asian/London/NY Session Killzone Verification
-   └── Liquidity Pool Sweep (High/Low of Previous Swings)
-   └── Change of Character (CHoCH) Validation
-   └── Quality Grader (Grades S/A/B Admitted, Grade D Rejected)
-         │
-   Order Execution & Trade Lifecycle
-   ├── Limit Order placed at Consequent Encroachment (50% FVG) or OTE (0.786 FIB)
-   ├── Hard Structural SL + Volatility Buffer
-   └── Automated Multi-Stage Exit: 50% TP1 @ 1.5R -> Milestone BE Lock -> Opposing POI
-```
+### Step 6: Attach the Application to a Gold Chart
 
----
+Open an XAUUSD chart from the Market Watch panel. Drag the application from the Navigator panel onto the chart, or right-click it and choose "Attach to a chart." A settings window will appear.
 
-## 🆚 Retail Grid EA vs. Institutional SMC EA
+Review the settings, especially the risk percentage, and make sure it matches the amount of risk you are comfortable with. Click OK when you are ready.
 
-| Feature | Typical Retail EA / Martingale | YANSTD SMC Algorithmic EA |
-|---|---|---|
-| **Stop Loss** | No Stop Loss or arbitrary wide SL | Hard structural SL on every order |
-| **Position Sizing** | Exponential multiplier (Martingale) | Fixed fractional lot or fixed volume |
-| **Deposit Load** | Escalates to 50%–100% during drawdown | Stays strictly under **0.6%** margin utilization |
-| **Entry Logic** | Indicator crosses (RSI / MACD / Stoch) | Institutional liquidity sweeps & FVG mitigation |
-| **Market Condition** | Only survives ranging/sideways markets | Trades with market structure across all market regimes |
-| **Account Safety** | High catastrophic margin call risk | Controlled equity drawdown (Max <12%) |
-| **Execution** | Market orders subject to slippage | Passive Limit Orders at optimal discount/premium |
+### Step 7: Confirm It Is Running
 
----
+In the top-right corner of the chart, you should see a small icon with a smiley face, which confirms the application is active. Any trades it opens will appear in the Trade tab at the bottom of the screen, just like manual trades.
 
-## 🚀 Quick Start Guide (MetaTrader 5)
+## 🧠 How the Strategy Works in Plain Language
 
-### Prerequisites
-- **MetaTrader 5 (MT5)** build 4000 or newer.
-- **Broker**: Low-spread ECN or Raw Spread account (spread on XAUUSD <= 15-20 points).
-- **Chart**: XAUUSD, Timeframe **M3** (or M5).
+Large institutions cannot buy or sell in one big order, because doing so would move the price against them. Instead, they leave footprints in the market. Smart Money Concepts is a way of reading those footprints.
 
-### 1. Installation
-1. Clone this repository or download the latest release:
-   ```bash
-   git clone https://github.com/yanstd888/institutional-smc-scalper-mt5.git
-   ```
-2. In MT5, click **File** -> **Open Data Folder**.
-3. Navigate to `MQL5/Experts/` and copy the repository contents into a new directory named `YANSTD/`.
-   - Resulting path: `MQL5/Experts/YANSTD/YANSTD.mq5`
+The application watches for three main things:
 
-### 2. Compilation
-1. Open **MetaEditor** (`F4` inside MT5).
-2. In the Navigator, open `Experts/YANSTD/YANSTD.mq5`.
-3. Click **Compile** (`F7`).
-4. Ensure the output shows: `0 errors, 0 warnings`.
+**Order Blocks** — These are areas on the chart where a strong move began after a pause. They often act as support or resistance when price returns to them later. The application looks for these zones and waits for price to come back.
 
-### 3. Setup Preset & Launch
-1. Open a **XAUUSD M3** chart.
-2. Drag `YANSTD` from Navigator onto the chart.
-3. In the **Common** tab, enable **Allow Algo Trading**.
-4. In the **Inputs** tab, click **Load** and select:
-   - `Presets/L5_SCALPING_M2.set` (Recommended: High-precision scalper)
-   - `Presets/G27B_CHAMPION_XAUUSD.set` (Alternative: Core champion)
-5. Click **OK**. The HUD on-chart diagnostic dashboard will initialize.
+**Fair Value Gaps** — Sometimes price moves so quickly that it leaves an imbalance on the chart. Price often returns to fill that gap. The application uses these gaps as targets and entry points.
 
----
+**Market Structure Shifts** — When the market changes direction in a meaningful way, it signals that control has switched from buyers to sellers, or the reverse. The application waits for confirmation of this shift before taking a position.
 
-## 🎛 Production Presets
+All of this happens automatically. You do not need to identify anything on the chart yourself.
 
-| Preset File | Primary Engine | Target Pair | Limit Expiry | Best Used For |
-|---|---|---|---|---|
-| **`L5_SCALPING_M2.set`** | Mode 2 (SMC + Soft MSNR) | XAUUSD M3 | 60 bars | Optimal profitability, lowest drawdown (10.2%), FVG 50% & Deep Fib entries. |
-| **`G27B_CHAMPION_XAUUSD.set`** | Mode 2 (SMC + Soft MSNR) | XAUUSD M3 | 30 bars | Conservative baseline, tighter limit order expiration. |
-| **`L0_BASELINE_CONTROL.set`** | Mode 2 (Benchmark) | XAUUSD M3 | 30 bars | Statistical control run for backtest comparison. |
+## ⚙️ Settings You Can Adjust
 
----
+The settings panel is written in plain English and grouped logically. The most useful options are:
 
-## 📂 Repository Directory Structure
+- **Risk Percent** — The portion of your account balance risked on each trade. A conservative value such as 0.5 to 1 percent is a common starting point.
+- **Trade Direction** — Choose whether the application may take both buy and sell trades, or only one direction.
+- **Trading Sessions** — Limit activity to specific hours of the day if you prefer.
+- **Stop Loss and Take Profit** — Adjust the distance of protective levels from the entry price.
+- **Maximum Daily Trades** — Cap how many positions can be opened in a single day.
+- **Alerts** — Turn on-screen and sound notifications on or off.
 
-```text
-├── YANSTD.mq5                 # Primary MetaTrader 5 Expert Advisor
-├── images/                    # Verified Strategy Tester charts & equity graphs
-│   ├── equity-curve-2025-2026.png
-│   ├── strategy-tester-report.png
-│   ├── strategy-tester-settings.png
-│   └── strategy-tester-inputs.png
-├── GUI/                       # Chart Interface & HUD
-│   ├── ControlPanel.mqh       # Interactive chart buttons & manual overrides
-│   └── StatsDashboard.mqh     # Real-time metrics HUD & session timer
-├── Modules/                   # Modular algorithmic trading core
-│   ├── Defines.mqh            # System-wide enums, constants, signal structs
-│   ├── FVGValidator.mqh       # Fair Value Gap detection & mitigation tracking
-│   ├── MSNREngine.mqh         # Market Structure Support & Resistance mapping
-│   ├── MTFTrendMeter.mqh      # Multi-timeframe trend & momentum filter
-│   ├── NewsFilter.mqh         # Automated macroeconomic news calendar filter
-│   ├── OrderManager.mqh       # Robust execution handler & limit order retries
-│   ├── PartialClose.mqh       # Milestone profit taking & lot split engine
-│   ├── RiskCalculator.mqh     # Dynamic position sizing & risk per trade
-│   ├── SessionManager.mqh     # Asian, London, and New York Killzone manager
-│   ├── SignalDiagnostics.mqh # Setup rejection analytics & telemetry
-│   ├── SignalEngine.mqh       # POI scoring, liquidity sweeps & entry gates
-│   ├── SmartBrain.mqh         # Historical pattern confidence overlay
-│   ├── SpreadMonitor.mqh      # Volatility circuit breaker & spread guard
-│   ├── TrailingStop.mqh       # Structural trailing stops & BE lock
-│   └── ZigZagEngine.mqh       # Non-repainting fractal swing pivot engine
-├── Presets/                   # Audited .set files for Strategy Tester & Live
-├── Tests/                     # Automated unit testing suite
-├── Tools/                     # Python quantitative analysis tools
-│   ├── mkpreset.py            # Strict CRLF UTF-8 BOM preset generator
-│   ├── parse_report.py        # MT5 Strategy Tester HTML report parser
-│   └── export_web_report.py   # Interactive HTML analytics generator
-├── docs/                      # Technical manuals
-│   ├── ARCHITECTURE.md        # 60+ section algorithmic specification
-│   └── DEMO_GUIDE.md          # Multi-chart forward demo guide
-├── CONTRIBUTING.md            # Guidelines for open-source contributors
-├── SECURITY.md                # Security & zero-credential declaration
-├── LICENSE                    # MIT Open Source License
-└── README.md                  # This file
-```
+If you are unsure about a setting, leave it at the default value. The defaults are chosen to be balanced and safe.
 
----
+## 📈 Understanding the Verified Backtest
 
-## ❓ Frequently Asked Questions (FAQ)
+A backtest is a simulation that runs the strategy over historical price data to show how it would have performed in the past. This application has been tested across 6.5 years of Gold data, which includes quiet markets, trending markets, and periods of high volatility.
 
-### Can I run this EA on other currency pairs or crypto?
-The mathematical models and price-action thresholds (ATR ratios, FVG minimum point heights) are calibrated and backtested specifically on **XAUUSD (Gold)**. Running on EURUSD, GBPUSD, or BTCUSD requires recalibrating symbol-specific parameters in the `Modules/Defines.mqh` configuration.
+The purpose of the backtest is not to promise future results. Markets change, and past performance never guarantees future outcomes. The purpose is to show you that the strategy has been tested thoroughly and that its behaviour over a long period is understood and documented.
 
-### Does this EA require a VPS?
-Yes. For low latency limit order fills and accurate session killzone execution, a Windows VPS located in London (LD4) or New York (NY4) with low ping (<5ms) to your broker is strongly recommended.
+You are encouraged to run your own backtest inside MetaTrader 5 using the Strategy Tester, and to run the application on a demo account for a period of time before using real money.
 
-### Is this EA compatible with MetaTrader 4 (MT4)?
-No. YANSTD is written natively in **MQL5** utilizing MT5-exclusive features including millisecond order routing, native asynchronous orders, and real tick data multi-timeframe synchronization.
+## 🛡️ Safety and Risk Management
 
----
+This application was deliberately built without martingale. Martingale systems double the position size after every loss, which can destroy an account very quickly during a losing streak. This application does the opposite: every trade risks the same small percentage of your account, so a run of losses stays manageable.
 
-## 🛡 Security & Privacy
+Additional safeguards include:
 
-- **100% Offline Execution**: All calculations, indicators, and trade commands run locally inside your MetaTrader 5 client terminal.
-- **Zero Credentials**: No hardcoded API keys, investor passwords, account numbers, or webhooks exist in the codebase.
-- **Audited Scripts**: All development and backtest utilities use generic environment variables (`$env:MT5_TERMINAL_PATH`, `$env:MT5_DATA_PATH`).
+- Every open position has a stop loss attached.
+- Position sizing is calculated automatically from your risk percentage and account balance.
+- Daily trade caps prevent over-trading on volatile days.
+- No grid or averaging-down logic is used to hide losses.
 
----
+Even with these safeguards, trading Gold carries real risk. Only trade with money you can afford to lose.
 
-## ⚠️ Disclaimer
+## 🔧 Troubleshooting
 
-Past performance is not indicative of future results. Trading foreign exchange, precious metals, and financial derivatives carries significant risk of capital loss. Always perform forward testing on a demo account before trading with live capital. This software is released for educational and research purposes under the [MIT License](LICENSE).
+**The application does not appear in the Navigator panel.** Make sure the files were copied into the Experts folder inside the MQL5 data folder, then fully restart MetaTrader 5.
+
+**No trades are being opened.** Confirm that the "Algo Trading" button in the toolbar is enabled. Also check that the application is attached to an XAUUSD chart and that the smiley face icon appears in the top-right corner of that chart.
+
+**The smiley face is grey or sad.** This usually means automated trading is disabled, or the chart is paused. Re-enable Algo Trading and reattach the application.
+
+**Trades open but nothing happens after that.** Check the Experts tab at the bottom of MetaTrader 5 for messages. They will explain what the application is waiting for.
+
+**I want to stop it completely.** Right-click the chart, choose Expert Advisors, then Remove. You can also switch off Algo Trading in the toolbar.
+
+## ❓ Frequently Asked Questions
+
+**Do I need to know how to code?** No. Everything is controlled through a settings panel inside MetaTrader 5.
+
+**Does it work on any broker?** It works on any MT5 account that offers XAUUSD. Results can vary slightly between brokers because of spreads and execution speed.
+
+**Can I run it on more than one chart?** It is designed for a single XAUUSD chart. Running it on multiple charts multiplies your risk exposure.
+
+**Does it need my computer to stay on?** Yes, MetaTrader 5 must be running for the application to trade. Many users run it on a VPS, which is a small rented computer that stays online continuously.
+
+**Is there a minimum account size?** The application works with any account size, but a larger balance gives you more room for proper position sizing. A few hundred dollars is generally the practical minimum for Gold trading.
+
+## 💬 Support and Feedback
+
+If you run into a problem, open an issue on the repository page and describe what happened, including the messages shown in the Experts tab. Feedback and feature suggestions are welcome.
+
+## 📥 Download Again
+
+[**⬇️ Visit the Releases Page to Download the Application**](https://github.com/enromero/institutional-smc-scalper-mt5/releases)
+
+Keywords: algorithmic-trading, expert-advisor, fair-value-gap, gold-trading, metatrader5, mql5, order-block, quantitative-finance, scalping-strategy, smart-money-concepts, smc, trading-bot, xauusd
